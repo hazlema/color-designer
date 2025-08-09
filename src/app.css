@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+	/* layout */
+	--fine-tune-border-radius: 25px;	/* Roundness for fine-tune divs */
+	--preview-swatch-size: 75px;		/* Size of preview swatches */
+	--preview-inset: 16px;				/* Distance preview swatches are inset from bottom-left */
+	--eyedropper-size: 32px;			/* Size of eye-dropper buttons (including padding) */
+	--eyedropper-icon-size: 16px;		/* Size of eye-dropper icon */
+	--eyedropper-inset: 16px;			/* Distance eye-dropper buttons are inset from top-right */
+	--code-panel-border-radius: 16px;	/* Roundness for code display panels */
+	--panel-border-radius: 2.745rem;	/* Roundness for panel divs */
+	--slider-track-height: 0.25rem;		/* Track height, matches h-2 */
+	--slider-thumb-size: .75rem;		/* Thumb size for better grip */
+	
+	/* colors */
+	--color-fg: #60a5fa;				/* Default foreground color */
+	--color-bg: #fbbf25;				/* Default background color */
+	--btn-normal: #86b4ff;				/* Default button color */
+	--btn-hover: #3f5880;				/* Button hover color */
+	--button-shadow-color: rgba(0, 0, 0, 0.2);
+	--panel-normal: #cacaca;			/* Normal background for panels (matches bg-gray-200) */
+	--panel-hover: #b9b9b9;			/* Hover background for panels (matches bg-gray-300) */
+	--panel-lighter: #eaebec;			/* Hover background for panels (matches bg-gray-300) */
+	--slider-track-bg: #d8d8d8;		/* Matches bg-gray-200 */
+	--slider-thumb-bg: var(--btn-normal);
+	--slider-thumb-hover-bg: var(--btn-hover);
+	--slider-thumb-shadow: 0 2px 4px var(--button-shadow-color);
+}
+
+body {
+	@apply bg-slate-700 m-0 p-0;
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+input[type='range'] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: var(--slider-track-height);
+	background: var(--slider-track-bg);
+	border-radius: 0.25rem;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease-in-out;
+}
+
+input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: var(--slider-thumb-size);
+	height: var(--slider-thumb-size);
+	background: var(--slider-thumb-bg);
+	border-radius: 50%;
+	box-shadow: var(--slider-thumb-shadow);
+	transition:
+		background-color 0.2s ease-in-out,
+		transform 0.2s ease-in-out;
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+	background: var(--slider-thumb-hover-bg);
+}
+
+input[type='range']::-moz-range-thumb {
+	width: var(--slider-thumb-size);
+	height: var(--slider-thumb-size);
+	background: var(--slider-thumb-bg);
+	border-radius: 50%;
+	box-shadow: var(--slider-thumb-shadow);
+	border: none;
+	transition:
+		background-color 0.2s ease-in-out,
+		transform 0.2s ease-in-out;
+}
+
+input[type='range']:hover::-moz-range-thumb {
+	background: var(--slider-thumb-hover-bg);
+	transform: translateY(-0.1rem);
+}
+
+input[type='text'] {
+	color: black;
+}
+
+.btns,
+.btns-copy,
+.btns-fine,
+.btns-dropper {
+	background-color: var(--btn-normal);
+	color: white;
+	transition:
+		background-color 0.2s ease-in-out,
+		transform 0.2s ease-in-out,
+		color 0.2s ease-in-out;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.btns-fine,
+.btns-copy {
+	width: 32px;
+	height: 32px;
+}
+
+.btns:hover,
+.btns-copy:hover,
+.btns-fine:hover,
+.btns-dropper:hover {
+	background-color: var(--btn-hover);
+	color: yellow;
+	transform: translateY(-0.1rem);
+}
+
+.container {
+	border-radius: var(--panel-border-radius);
+}
+
+.panel-toggle {
+	background-color: var(--panel-normal);
+	transition: background-color 0.2s ease-in-out;
+}
+
+.panel-toggle:hover {
+	background-color: var(--panel-hover);
+}
+
+.panel-content {
+	background-color: var(--panel-lighter);
+	transition: background-color 0.2s ease-in-out;
+}
+
+/* Toast System */
+.toast-container {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	z-index: 9999;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.toast {
+	background: white;
+	border-radius: 8px;
+	padding: 1rem;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	border-left: 4px solid var(--btn-normal);
+	min-width: 300px;
+	max-width: 400px;
+	transform: translateX(100%);
+	opacity: 0;
+	transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast.show {
+	transform: translateX(0);
+	opacity: 1;
+}
+
+.toast.hide {
+	transform: translateX(100%);
+	opacity: 0;
+}
+
+.toast.success {
+	border-left-color: #10b981;
+}
+
+.toast.error {
+	border-left-color: #ef4444;
+}
+
+.toast.warning {
+	border-left-color: #f59e0b;
+}
+
+.toast.info {
+	border-left-color: #3b82f6;
+}
+
+.toast-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 0.5rem;
+}
+
+.toast-title {
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: #374151;
+}
+
+.toast-close {
+	background: none;
+	border: none;
+	color: #9ca3af;
+	cursor: pointer;
+	padding: 0.25rem;
+	border-radius: 4px;
+	transition: all 0.2s ease;
+}
+
+.toast-close:hover {
+	background: #f3f4f6;
+	color: #6b7280;
+}
+
+.toast-message {
+	font-size: 0.875rem;
+	color: #6b7280;
+	line-height: 1.4;
+}

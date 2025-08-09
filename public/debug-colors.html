@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Format Debug</title>
+    <style>
+        :root {
+            --hex-color: #ff6b35;
+            --hsl-color: hsl(15, 100%, 60%);
+            --oklch-color: oklch(65.2% 0.177 29.23);
+            --rgb-color: rgb(255, 107, 53);
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .test-box {
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border: 2px solid #333;
+            display: inline-block;
+        }
+        
+        .hex { background-color: var(--hex-color); }
+        .hsl { background-color: var(--hsl-color); }
+        .oklch { background-color: var(--oklch-color); }
+        .rgb { background-color: var(--rgb-color); }
+        
+        .direct-hex { background-color: #ff6b35; }
+        .direct-hsl { background-color: hsl(15, 100%, 60%); }
+        .direct-oklch { background-color: oklch(65.2% 0.177 29.23); }
+        .direct-rgb { background-color: rgb(255, 107, 53); }
+        
+        .info {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Color Format Debug Test</h1>
+    
+    <div class="info">
+        <h3>CSS Variables Test:</h3>
+        <div class="test-box hex"></div> HEX: var(--hex-color)<br>
+        <div class="test-box hsl"></div> HSL: var(--hsl-color)<br>
+        <div class="test-box oklch"></div> OKLCH: var(--oklch-color)<br>
+        <div class="test-box rgb"></div> RGB: var(--rgb-color)<br>
+    </div>
+    
+    <div class="info">
+        <h3>Direct Color Test:</h3>
+        <div class="test-box direct-hex"></div> HEX: #ff6b35<br>
+        <div class="test-box direct-hsl"></div> HSL: hsl(15, 100%, 60%)<br>
+        <div class="test-box direct-oklch"></div> OKLCH: oklch(65.2% 0.177 29.23)<br>
+        <div class="test-box direct-rgb"></div> RGB: rgb(255, 107, 53)<br>
+    </div>
+    
+    <div class="info">
+        <h3>Browser Info:</h3>
+        <p><strong>User Agent:</strong> <span id="user-agent"></span></p>
+        <p><strong>CSS Variables Support:</strong> <span id="css-vars-support"></span></p>
+        <p><strong>OKLCH Support:</strong> <span id="oklch-support"></span></p>
+    </div>
+    
+    <script>
+        document.getElementById('user-agent').textContent = navigator.userAgent;
+        
+        // Test CSS Variables support
+        const testElement = document.createElement('div');
+        testElement.style.setProperty('--test-var', 'red');
+        const cssVarsSupported = testElement.style.getPropertyValue('--test-var') === 'red';
+        document.getElementById('css-vars-support').textContent = cssVarsSupported ? '✅ Supported' : '❌ Not Supported';
+        
+        // Test OKLCH support
+        const oklchTest = document.createElement('div');
+        oklchTest.style.backgroundColor = 'oklch(50% 0.1 0)';
+        const oklchSupported = oklchTest.style.backgroundColor !== '';
+        document.getElementById('oklch-support').textContent = oklchSupported ? '✅ Supported' : '❌ Not Supported';
+        
+        // Log computed styles for debugging
+        console.log('Computed styles:');
+        const boxes = document.querySelectorAll('.test-box');
+        boxes.forEach((box, index) => {
+            const computedStyle = window.getComputedStyle(box);
+            console.log(`Box ${index + 1}:`, computedStyle.backgroundColor);
+        });
+    </script>
+</body>
+</html> 
